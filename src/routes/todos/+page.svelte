@@ -23,7 +23,7 @@ let categories = $state(data.categories);
 <div class="body">
     <div class="window active" style="max-width: 300px">
         <div class="title-bar">
-            <div class="title-bar-text">A window with contents</div>
+            <div class="title-bar-text">Categories</div>
                 <div class="title-bar-controls">
                     <button aria-label="Minimize"></button>
                     <button aria-label="Maximize"></button>
@@ -48,24 +48,34 @@ let categories = $state(data.categories);
         </div>      
 
     <div class ="main">
-        <h1>todos page</h1>
-        <ul>
-            {#each data.tasks as task}
-                <li>
-                    {task.task}
-                    {#if task.isDone}
-                        task done
-                    {/if}
-                </li>
-            {/each}
-        </ul>
-
-        <form method="POST" action="?/addTask">
-            <input type="text" name="task" placeholder="Enter a task" required/>
-            <button type="submit">
-                Add Task
-            </button>
-        </form>
+        <div class="window active">
+            <div class="title-bar">
+                <div class="title-bar-text">Todos</div>
+                    <div class="title-bar-controls">
+                        <button aria-label="Minimize"></button>
+                        <button aria-label="Maximize"></button>
+                        <button aria-label="Close"></button>
+                    </div>
+            </div>
+            <div class="window-body has-space">
+                <ul>
+                    {#each data.tasks as task}
+                        <li>
+                            {task.task}
+                            {#if task.isDone}
+                                task done
+                            {/if}
+                        </li>
+                    {/each}
+                </ul>
+            <form method="POST" action="?/addTask">
+                <input type="text" name="task" placeholder="Enter a task" required/>
+                <button type="submit">
+                    Add Task
+                </button>
+            </form>
+            </div>
+        </div>
     </div>
 </div>
 
