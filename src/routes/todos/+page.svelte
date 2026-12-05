@@ -7,33 +7,45 @@ let categories = $state(data.categories);
 <style>
     .body {
         display: flex;
-        height: 100vh;
         justify-content:flex-start;
     }
     .sidebar {
 	width: 250px;
+    padding-right: 1rem;
 
     }
     .main {
         flex: 1;
-        padding: 1rem;
+        padding-left: 1rem;
     }
 </style>
 
 <div class="body">
-    <div class="sidebar">
-        <form method="POST" action="?/addCategory">
-            <input type="text" name="category" placeholder="Enter a category" required/>
-            <button type="submit">
-                Add category
-            </button>
-        </form>
-        <ul role="menu">
-            {#each data.categories as category}
-                <li role="menuitem"><a href="#{category.category}">{category.category}</a></li>
-            {/each}
-        </ul>
-    </div>
+    <div class="window active" style="max-width: 300px">
+        <div class="title-bar">
+            <div class="title-bar-text">A window with contents</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize"></button>
+                    <button aria-label="Maximize"></button>
+                    <button aria-label="Close"></button>
+                </div>
+        </div>
+        <div class="window-body has-space">
+                <div class="sidebar">
+                    <form method="POST" action="?/addCategory">
+                        <input type="text" name="category" placeholder="Enter a category" required/>
+                        <button type="submit">
+                            Add category
+                        </button>
+                    </form>
+                    <ul role="menu">
+                        {#each data.categories as category}
+                            <li role="menuitem"><a href="#{category.category}">{category.category}</a></li>
+                        {/each}
+                    </ul>
+                </div>
+            </div>
+        </div>      
 
     <div class ="main">
         <h1>todos page</h1>
