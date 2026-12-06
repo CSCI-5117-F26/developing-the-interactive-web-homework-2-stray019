@@ -24,21 +24,23 @@ let categories = $state(data.categories);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    padding: .5rem;
     }
 
     .sidebar {
-        flex: 1;
+        padding-left: 0.5rem;
+        padding-top: 0.5rem;
         width: 250px;
 
     }
     .main {
-        flex: 1;
         padding-left: 0.5rem;
+        padding-top: 0.5rem;
+        width: 900px;
     }
 </style>
 
 <div class="body">
+    <div class="sidebar">
     <div class="window active" style="max-width: 500px">
         <div class="title-bar">
             <div class="title-bar-text">Categories</div>
@@ -49,7 +51,7 @@ let categories = $state(data.categories);
                 </div>
         </div>
         <div class="window-body has-space">
-                <div class="sidebar">
+                
                     <form method="POST" action="?/addCategory">
                         <input type="text" name="category" placeholder="Enter a category" required/>
                         <button type="submit">
