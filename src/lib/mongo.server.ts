@@ -5,7 +5,7 @@ import { attachDatabasePool } from "@vercel/functions";
 
 export const EJSON = BSON.EJSON;
 
-export const mongo_client = new MongoClient(MONGODB_URI);
-attachDatabasePool(mongo_client);
+export const client = new MongoClient(MONGODB_URI);
+attachDatabasePool(client);
 
-export const db = mongo_client.db('hw2_db')
+export const db = client.db('hw2_db')
