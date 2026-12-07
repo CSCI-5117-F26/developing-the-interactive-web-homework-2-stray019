@@ -1,5 +1,6 @@
 import type { PageServerLoad, Actions } from './$types';
 import { db, EJSON } from '#lib/mongo.server';
+import { ObjectId } from 'mongodb';
 
 /* mogodb connections: https://oneuptime.com/blog/post/2026-03-31-mongodb-use-mongodb-with-sveltekit/view */
 
@@ -19,10 +20,11 @@ export const actions: Actions = {
         const tasks = db.collection('tasks');
         const data = await request.formData();
         const task = data.get('task');
+        const categoryid = data.get('categoryid');
         const result = await tasks.insertOne({
             task,
             userid: 0, // placeholder id
-            categoryid: 0, // uncategorized
+            categoryid: categoryid, // uncategorized
             isDone: false,
             timeCreated: new Date(),
             timeUpdated: new Date()
@@ -37,6 +39,7 @@ export const actions: Actions = {
         const data = await request.formData();
         const category = data.get('category');
         const result = await categories.insertOne({
+            userid: 0, // placeholder
             category,
             createdAt: new Date()
         });
