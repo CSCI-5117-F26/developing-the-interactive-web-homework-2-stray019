@@ -1,13 +1,17 @@
 import type { PageServerLoad, Actions } from './$types';
 import { db, EJSON } from '#lib/mongo.server';
-
-/* mogodb connections: https://oneuptime.com/blog/post/2026-03-31-mongodb-use-mongodb-with-sveltekit/view */
-
 import { ObjectId } from 'mongodb';
+import { auth } from "#lib/server/auth.ts";
+import { redirect } from "@sveltejs/kit"
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params, request }) => {
 	const task = await db.collection('tasks').findOne({_id: new ObjectId(params.id)});
-    
+	const session = await auth.api.getSession({
+	headers: request.headers
+	})
+	if(!session) {
+		redirect(302, '/login')
+	} 
 	return {
 		task: JSON.parse(JSON.stringify(task))
 	};

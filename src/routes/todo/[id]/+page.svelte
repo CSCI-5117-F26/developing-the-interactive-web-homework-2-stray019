@@ -2,7 +2,6 @@
     import { goto } from "$app/navigation";
 	let { data } = $props();
 	let task = data.task;
-    
 </script>
 
 <style>
@@ -25,7 +24,23 @@
         width: 500px;
         padding-top: 300px;
     }
-
+    #title {
+        /* limit task display length (show full body on todo/id ) */
+        display: inline-block;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    #task-text {
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        white-space: normal;
+        padding: 0.5em;
+    }
+    #status {
+        padding:0.5em;
+    }
 </style>
 
 
@@ -33,7 +48,7 @@
         <div class="display">
         <div class="window active">
             <div class="title-bar">
-                <div class="title-bar-text">
+                <div class="title-bar-text" id="title">
                     {task.task}
                 </div>
             <div class="title-bar-controls">
@@ -41,8 +56,8 @@
             </div>
             </div>
             <div class="window-body">
-                <p>Task: {task.task}</p>
-                <p>Status: {task.isDone}</p>
+                <p id="task-text">Task: {task.task}</p>
+                <p id="status">Status: {task.isDone ? "Complete" : "Incomplete"}</p>
             </div>
         </div>
     </div>
