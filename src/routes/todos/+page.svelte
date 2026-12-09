@@ -2,6 +2,8 @@
 import { goto } from "$app/navigation";
 import { enhance } from '$app/forms';
 import type { Category, Task } from '#lib/types';
+
+
 let {data} = $props();
 let categories = $state(data.categories);
 //let tabs = $state([]);
@@ -44,6 +46,17 @@ function filterTasks(tasks: Task[], categoryid: string) {
 	return temp;
 }
 
+async function markCompleted(task: Task) {
+	const data = new FormData();
+	data.append("taskid", task._id);
+	data.append("isDone", String(!task.isDone));
+	await fetch("?/markCompleted", {
+		method: "POST",
+		body: data
+	});
+	task.isDone = !task.isDone;
+}
+
 </script>
 
 <style>
@@ -73,13 +86,44 @@ function filterTasks(tasks: Task[], categoryid: string) {
         padding-left: 0.5rem;
         padding-top: 0.5rem;
     }
+    #shorten {
+        /* limit task display length (show full body on todo/[id] ) */
+        display: inline-block;
+        max-width: 175px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .category-window {
+	position: absolute;
+	top: 20px;
+	left: 270px;
+    }
+
+.done {
+    display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
+.desktop-icon {
+	background: none;
+	border: none;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	color: white;
+	font-size: 14px;
+	text-align: center;
+    box-shadow: none; /* 7.css gives it a white box shadow outline automatically */
+}
+
+
 </style>
 
 <div class="body">
     <div class="sidebar">
     <div class="window active">
         <div class="title-bar">
-            <div class="title-bar-text">Categories</div>
+            <div class="title-bar-text">Projects</div>
                 <div class="title-bar-controls">
                     <button aria-label="Minimize"></button>
                     <button aria-label="Maximize"></button>
@@ -94,7 +138,7 @@ function filterTasks(tasks: Task[], categoryid: string) {
             <ul role="menu">
                 {#each data.categories as category}
                     <li role="menuitem">
-                        <button onclick={() => openCategory(category)}>{category.category}</button>
+                        <button onclick={() => openCategory(category)} id="shorten">{category.category}</button>
                     </li>
                 {/each}
             </ul>
@@ -104,10 +148,11 @@ function filterTasks(tasks: Task[], categoryid: string) {
 
 <!-- generate all open window, ideally want them to overlap/cascade but rn theyre just left->right -->
 {#each tabs as category, index}
-<div class="category-window">
+<!-- dynamically render tab placement based on idx to cascade categories -->
+<div class="category-window" style={`top:${20 + index * 30}px; left:${270 + index * 30}px;`}>
     <div class="window active">
         <div class="title-bar">
-            <div class="title-bar-text">
+            <div class="title-bar-text" id="shorten">
                 {category.category}
             </div>
             <div class="title-bar-controls">
@@ -123,17 +168,25 @@ function filterTasks(tasks: Task[], categoryid: string) {
                     Add Task
                 </button>
             </form>
-            <ul>
                 <!-- display each task as a list of links to they're todo/[id] page need a better way to display -->
                 {#each filterTasks(data.tasks, category._id) as task}
-                <li>
-                    <a href={`/todo/${task._id}`}>{task.task}</a>
-                </li>
+                        <input type="checkbox" id="{task._id}" checked={task.isDone} onchange={() => markCompleted(task)}/>
+                        <label for="{task._id}"></label>
+                        <a href={`/todo/${task._id}`} id="shorten">
+                            {task.task}
+                        </a>
+                        <br>
                 {/each}
-            </ul>
         </div>
     </div>
 </div>
 {/each}
 </div>
 
+
+<div class="done">
+    <button type="button" class="desktop-icon" onclick={() => goto('/done')}>
+	<img src="/world.png" alt="Done" />
+	<p>Done</p>
+    </button>
+</div>
