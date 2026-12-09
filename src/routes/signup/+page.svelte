@@ -1,10 +1,14 @@
+
 <script lang="ts">
+	import { goto } from '$app/navigation';
     import { authClient } from '#lib/auth-client';
     let email = $state('');
     let password = $state('');
     async function signup() {
         const result = await authClient.signUp.email({ email, password, name: email });
-        // console.log(result);
+        if (!result.error) {
+		goto('/todos');
+		}
     }
 </script>
 
