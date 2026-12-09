@@ -1,6 +1,6 @@
-import { auth } from "#lib/auth.js"; // SvelteKit 2: "$lib/auth"
+import { auth } from "#lib/server/auth.js";
 import { svelteKitHandler } from "better-auth/svelte-kit";
-import { building } from "$app/env"; // SvelteKit 2: "$app/environment"
+import { building } from "$app/env";
 export async function handle({ event, resolve }) {
     const session = await auth.api.getSession({
         headers: event.request.headers
