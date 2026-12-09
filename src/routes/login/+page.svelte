@@ -41,6 +41,10 @@
 	button {
         width: 155px;
 	}
+	#accountmsg {
+		color: grey;
+		font-size: 9;
+	}
 </style>
 
 <div class="body">
@@ -50,5 +54,6 @@
 		<input bind:value={email} type="email" placeholder="Email"/>
 		<input bind:value={password} type="password" placeholder="Password"/>
 		<button onclick={login} class="login-button">Login</button>
+		<a href="/signup" id="accountmsg">Don't have an account?</a>
 	</div>
 </div>
