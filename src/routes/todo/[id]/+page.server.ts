@@ -16,3 +16,11 @@ export const load: PageServerLoad = async ({ params, request }) => {
 		task: JSON.parse(JSON.stringify(task))
 	};
 };
+export const actions: Actions = {
+	logout: async ({ request }) => {
+		await auth.api.signOut({
+			headers: request.headers
+		});
+		redirect(302, "/login");
+	}
+};

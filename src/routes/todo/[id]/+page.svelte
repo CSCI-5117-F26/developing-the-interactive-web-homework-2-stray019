@@ -41,6 +41,27 @@
     #status {
         padding:0.5em;
     }
+    .logout  {
+    display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+    }
+    .done {
+    display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+    }
+    .desktop-icon {
+        background: none;
+        border: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: white;
+        font-size: 14px;
+        text-align: center;
+        box-shadow: none; /* 7.css gives it a white box shadow outline automatically */
+    }
 </style>
 
 
@@ -61,4 +82,21 @@
             </div>
         </div>
     </div>
+</div>
+
+<div class="done">
+    <button type="button" class="desktop-icon" onclick={() => goto('/todos')}>
+	<img src="/world.png" alt="Todos" />
+	<p>Todos</p>
+    </button>
+</div>
+
+
+<div class="logout">
+    <form method="POST" action="?/logout">
+	<button type="submit" class="desktop-icon">
+		<img src="/close.png" alt="Logout" />
+		<p>Logout</p>
+	</button>
+    </form>
 </div>
