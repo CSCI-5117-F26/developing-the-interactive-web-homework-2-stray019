@@ -17,6 +17,34 @@ export const load: PageServerLoad = async ({ params, request }) => {
 	};
 };
 export const actions: Actions = {
+	saveTask: async ({ request }) => {
+		const session = await auth.api.getSession({
+			headers: request.headers
+		});
+		if (!session) {
+			redirect(302, "/login");
+		}
+		const data = await request.formData();
+		const taskid = data.get("taskid");
+		const task = data.get("task");
+		const isDone = data.get("isDone") !== null;
+		await db.collection("tasks").updateOne(
+			{
+				_id: new ObjectId(taskid as string),
+				userid: session.user.id
+			},
+			{
+				$set: {
+					task,
+					isDone,
+					timeUpdated: new Date()
+				}
+			}
+		);
+		return {
+			success: true
+		};
+	},
 	logout: async ({ request }) => {
 		await auth.api.signOut({
 			headers: request.headers

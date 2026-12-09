@@ -2,6 +2,8 @@
     import { goto } from "$app/navigation";
 	let { data } = $props();
 	let task = data.task;
+	let taskText = $state(task.task);
+	let isDone = $state(task.isDone);
 </script>
 
 <style>
@@ -77,8 +79,15 @@
             </div>
             </div>
             <div class="window-body">
-                <p id="task-text">Task: {task.task}</p>
-                <p id="status">Status: {task.isDone ? "Complete" : "Incomplete"}</p>
+                <form method="POST" action="?/saveTask">
+                <label for="task">Task:</label>
+                <textarea id="task" name="task" rows="5" style="width:100%;" bind:value={taskText}></textarea>
+                <input type="hidden" name="taskid" value={task._id}/>
+                <input type="checkbox" id="isDone" name="isDone" bind:checked={isDone}/>
+                <label for="isDone">{isDone ? "Completed" : "Incomplete"}</label>
+
+                <button type="submit">Save</button>
+            </form>
             </div>
         </div>
     </div>
