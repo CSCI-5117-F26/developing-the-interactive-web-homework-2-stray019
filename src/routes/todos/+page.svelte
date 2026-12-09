@@ -104,6 +104,11 @@ async function markCompleted(task: Task) {
 	flex-direction: column;
 	align-items: flex-end;
 }
+.logout  {
+    display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
 .desktop-icon {
 	background: none;
 	border: none;
@@ -189,4 +194,13 @@ async function markCompleted(task: Task) {
 	<img src="/world.png" alt="Done" />
 	<p>Done</p>
     </button>
+</div>
+
+<div class="logout">
+    <form method="POST" action="?/logout">
+	<button type="submit" class="desktop-icon">
+		<img src="/close.png" alt="Logout" />
+		<p>Logout</p>
+	</button>
+    </form>
 </div>

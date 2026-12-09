@@ -27,6 +27,12 @@ export const load: PageServerLoad = async ({ request }) => {
 };
 
 export const actions: Actions = {
+    logout: async ({ request }) => {
+		await auth.api.signOut({
+			headers: request.headers
+		});
+		redirect(302, "/login");
+	},
     addTask: async ({ request }) => {
         const session = await auth.api.getSession({
 		headers: request.headers
@@ -72,6 +78,7 @@ export const actions: Actions = {
             id: result.insertedId.toString()
         };
     },
+
     markCompleted: async ({ request }) => {
         const session = await auth.api.getSession({
 		headers: request.headers
@@ -81,13 +88,14 @@ export const actions: Actions = {
 	    }
         const data = await request.formData();
         const taskid = data.get('taskid');
+        const isDone = data.get("isDone") === "true";
         const tasks = await db.collection("tasks").updateOne({
                 _id: new ObjectId(taskid as string),
 			    userid: session.user.id
             },
             {
                 $set: {
-                    isDone: !data.get('isDone'),
+                    isDone,
                     timeUpdate: new Date()
                 }
         });
